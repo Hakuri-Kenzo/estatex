@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "./base.css";
+
+@theme {
+  --color-paper: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-ink: #16241e;
+  --color-muted: #55645c;
+  --color-line: #d9ddd6;
+  --color-line-strong: #87938b;
+  --color-wash: #e9ece6;
+  --color-accent: #285843;
+  --color-accent-strong: #1b4031;
+  --color-on-accent: #ffffff;
+  --color-brass: #d8b878;
+  --color-danger: #a3322b;
+  --font-display: "Marcellus", Georgia, serif;
+  --font-body: "Figtree Variable", system-ui, sans-serif;
+  --radius-control: 2px;
+  --radius-panel: 2px;
+}
+
+h1, h2, h3 { font-weight: 400; line-height: 1.08; letter-spacing: -0.012em; }
+
+/* The search sentence on the homepage: selects that read as part of the line. */
+.sentence-select {
+  appearance: none;
+  background: transparent;
+  color: var(--color-brass);
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.1em 0.04em;
+  max-width: 100%;
+  field-sizing: content;
+}
+.sentence-select option { color: var(--color-ink); background: white; font-family: var(--font-body); font-size: 1rem; }
+.sentence-select:focus-visible { outline-color: white; }
+
+/* One slow settle on the opening photograph, then it holds still. */
+.hero-photo { animation: settle 7s cubic-bezier(0.16, 0.8, 0.3, 1) both; }
+@keyframes settle { from { transform: scale(1.09); } }
