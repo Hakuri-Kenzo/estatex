@@ -1,12 +1,13 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { SearchX, SlidersHorizontal } from "lucide-react";
 import { properties } from "@/lib/data";
 import { useCollection } from "@/lib/collection";
 import { EMPTY_FILTERS, SORTS, filtersFromParams, filtersToQuery, searchProperties, type Filters, type Sort } from "@/lib/search";
 import { PROPERTY_TYPES } from "@/lib/types";
+import { replaceQuery } from "@/lib/url";
 import { cx } from "@/lib/utils";
 import { PropertyTile } from "./property-tile";
 import { Button } from "./ui/button";
@@ -15,16 +16,22 @@ import { Field, inputClass } from "./ui/field";
 import { Empty, LoadError, Skeleton } from "./ui/states";
 
 export function PropertySearch() {
-  const router = useRouter();
   const params = useSearchParams();
   const f = filtersFromParams(params);
   const { status, rows, error } = useCollection(properties);
   const [sheet, setSheet] = useState(false);
+  // The box keeps its own text so typing never waits for the address to update.
+  const [text, setText] = useState(f.q);
+  const [lastQ, setLastQ] = useState(f.q);
+  if (f.q !== lastQ) {
+    setLastQ(f.q);
+    if (!f.q) setText("");
+  }
   const results = searchProperties(rows, f);
   const activeCount = [f.type, f.country, f.min, f.max, f.beds].filter(Boolean).length;
 
   const update = (patch: Partial<Filters>) =>
-    router.replace(`/properties/${filtersToQuery({ ...f, ...patch })}`, { scroll: false });
+    replaceQuery(filtersToQuery({ ...filtersFromParams(new URLSearchParams(window.location.search)), ...patch }));
 
   const heading = f.listing === "sale" ? "Homes to buy" : f.listing === "rent" ? "Homes to rent" : "All homes";
 
@@ -51,9 +58,11 @@ export function PropertySearch() {
           <input
             id="q"
             type="search"
-            defaultValue={f.q}
-            key={params.get("q") ? "searched" : "blank"}
-            onChange={(e) => update({ q: e.target.value })}
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+              update({ q: e.target.value });
+            }}
             placeholder="City, name or feature, such as pool"
             className={inputClass}
           />

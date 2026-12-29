@@ -2,7 +2,7 @@
 
 A real estate marketplace: visitors search homes, save favourites and send enquiries, and agents manage listings from a workspace.
 
-**Live demo:** https://estatex-hakuri-kenzo.vercel.app
+**Live demo:** https://estatex-roan.vercel.app
 
 This is a portfolio project. The homes, prices and people are fictional, and the photos are stock images from [Unsplash](https://unsplash.com/license).
 

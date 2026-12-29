@@ -19,7 +19,9 @@ test("the homepage sentence searches the catalogue", async ({ page }) => {
 
 test("filters narrow results and can be cleared", async ({ page, isMobile }) => {
   await page.goto("/properties/");
-  await page.getByRole("searchbox").fill("pool");
+  await page.getByRole("searchbox").pressSequentially("pool", { delay: 30 });
+  await expect(page.getByRole("searchbox")).toHaveValue("pool");
+  await expect(page).toHaveURL(/q=pool/);
   await expect(page.getByRole("heading", { name: "Linden Studio" })).toBeHidden();
   await page.getByRole("searchbox").fill("castle on the moon");
   await expect(page.getByRole("heading", { name: "No homes match those filters" })).toBeVisible();

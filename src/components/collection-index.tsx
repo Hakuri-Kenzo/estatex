@@ -32,7 +32,7 @@ export function CollectionIndex() {
                 href={propertyHref(p.id, seededIds)}
                 onMouseEnter={() => setActiveId(p.id)}
                 onFocus={() => setActiveId(p.id)}
-                className="group grid grid-cols-[5.5rem_1fr] items-center gap-x-5 gap-y-1 py-4 sm:grid-cols-[5.5rem_1.3fr_1fr_auto] lg:grid-cols-[1.3fr_1fr_auto] lg:py-5"
+                className="group grid grid-cols-[5.5rem_1fr] items-center gap-x-5 gap-y-1 py-4 sm:grid-cols-[5.5rem_1.3fr_1fr_8.5rem] lg:grid-cols-[1.3fr_1fr_8.5rem] lg:py-5"
               >
                 <Photo src={p.images[0] ?? ""} alt="" sizes="90px" className="row-span-3 h-[4.6rem] w-full sm:row-span-1 lg:hidden" />
                 <span className="font-display text-2xl underline-offset-[6px] group-hover:underline">{p.title}</span>
